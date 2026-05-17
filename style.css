@@ -1,0 +1,590 @@
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ig-blue: #0095f6;
+  --ig-blue-hover: #1877f2;
+  --ig-text: #262626;
+  --ig-muted: #8e8e8e;
+  --ig-bg: #fafafa;
+  --ig-white: #ffffff;
+  --ig-border: #dbdbdb;
+  --ig-input-bg: #fafafa;
+}
+
+body {
+  font-family:
+    "DM Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background: var(--ig-bg);
+  color: var(--ig-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+/* ── Page Layout ── */
+.page-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+  max-width: 935px;
+}
+
+/* ══════════════════════════════════
+   PHONE SHOWCASE (desktop only)
+══════════════════════════════════ */
+.phone-showcase {
+  width: 380px;
+  height: 600px;
+  position: relative;
+  flex-shrink: 0;
+  background: url("https://i.ibb.co/3sbkmJ0/phone-bg.png") no-repeat
+    center/contain;
+}
+
+.phone-frame {
+  width: 250px;
+  height: 538px;
+  position: absolute;
+  top: 30px;
+  left: 60px;
+  border-radius: 36px;
+  border: 1px solid var(--ig-border);
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+/* Phone Screens */
+.phone-screen {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  overflow: hidden;
+  animation: fadeSlide 0.8s ease;
+}
+
+.phone-screen.active {
+  display: flex;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Topbar */
+.phone-topbar {
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid #efefef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.phone-logo-small {
+  font-family: "Grand Hotel", cursive;
+  font-size: 22px;
+  color: var(--ig-text);
+  line-height: 1;
+}
+
+.phone-icons {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Stories */
+.phone-stories {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #efefef;
+  overflow: hidden;
+}
+
+.story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.story-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(
+    45deg,
+    #f09433,
+    #e6683c,
+    #dc2743,
+    #cc2366,
+    #bc1888
+  );
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #e9e9e9;
+  border: 2px solid #fff;
+}
+
+.story-name {
+  font-size: 9px;
+  color: var(--ig-text);
+  max-width: 56px;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Post */
+.phone-post {
+  padding: 8px 0;
+  border-bottom: 1px solid #efefef;
+  flex-shrink: 0;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 8px;
+}
+
+.post-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.post-username {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.post-image {
+  width: 100%;
+  height: 180px;
+}
+
+.post-actions {
+  padding: 8px 12px 4px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.post-likes {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 12px;
+}
+
+.post-caption {
+  font-size: 10px;
+  padding: 2px 12px;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════
+   RIGHT PANEL
+══════════════════════════════════ */
+.right-panel {
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Login Card ── */
+.login-card {
+  background: var(--ig-white);
+  border: 1px solid var(--ig-border);
+  padding: 40px 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ig-logo {
+  font-family: "Grand Hotel", cursive;
+  font-size: 52px;
+  color: var(--ig-text);
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 28px;
+  display: block;
+  text-align: center;
+}
+
+/* Form */
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-field {
+  width: 100%;
+  height: 38px;
+  padding: 9px 8px 0;
+  background: var(--ig-input-bg);
+  border: 1px solid var(--ig-border);
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--ig-text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.input-field:focus {
+  border-color: #a8a8a8;
+  background: #fff;
+}
+
+.input-field::placeholder {
+  color: transparent;
+}
+
+.input-label {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--ig-muted);
+  pointer-events: none;
+  transition: all 0.15s ease;
+  transform-origin: left top;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: calc(100% - 18px);
+}
+
+.input-field:focus ~ .input-label,
+.input-field:not(:placeholder-shown) ~ .input-label {
+  top: 10px;
+  transform: scale(0.82);
+  font-size: 10px;
+}
+
+/* Password row */
+.password-wrapper {
+  position: relative;
+}
+
+.show-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--ig-text);
+  padding: 0;
+  line-height: 1;
+}
+
+.show-btn:hover {
+  opacity: 0.7;
+}
+
+/* Login Button */
+.login-btn {
+  margin-top: 8px;
+  width: 100%;
+  height: 32px;
+  background: var(--ig-blue);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
+}
+
+.login-btn:hover:not(:disabled) {
+  background: #1877f2;
+}
+
+.login-btn:disabled {
+  background: #b2dffc;
+  cursor: default;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0 14px;
+  width: 100%;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--ig-border);
+}
+
+.divider-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ig-muted);
+  letter-spacing: 1px;
+}
+
+/* Facebook Login */
+.facebook-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #385185;
+  text-decoration: none;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.facebook-login:hover {
+  color: #1877f2;
+}
+
+.fb-icon {
+  flex-shrink: 0;
+}
+
+/* Forgot */
+.forgot-link {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #00376b;
+  text-decoration: none;
+  text-align: center;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Sign Up Card ── */
+.signup-card {
+  background: var(--ig-white);
+  border: 1px solid var(--ig-border);
+  padding: 20px;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ig-text);
+}
+
+.signup-link {
+  color: var(--ig-blue);
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+/* ── App Download ── */
+.app-section {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.app-section p {
+  font-size: 14px;
+  color: var(--ig-text);
+  margin-bottom: 12px;
+}
+
+.app-badges {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.app-badge {
+  border: 1px solid #3c3c3c;
+  border-radius: 6px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ig-text);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.app-badge:hover {
+  background: #f0f0f0;
+}
+
+.badge-icon {
+  flex-shrink: 0;
+}
+
+.badge-sub {
+  font-size: 9px;
+  color: var(--ig-text);
+  line-height: 1.3;
+}
+
+.badge-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer {
+  margin-top: 48px;
+  text-align: center;
+  max-width: 935px;
+  width: 100%;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  font-size: 11px;
+  color: var(--ig-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--ig-muted);
+  flex-wrap: wrap;
+}
+
+.footer-lang {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--ig-muted);
+  outline: none;
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+@media (max-width: 768px) {
+  .phone-showcase {
+    display: none;
+  }
+
+  .page-wrapper {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 20px;
+  }
+
+  .right-panel {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .login-card {
+    border: none;
+    padding: 28px 20px 20px;
+  }
+
+  .signup-card {
+    border-left: none;
+    border-right: none;
+  }
+
+  body {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 400px) {
+  .login-card {
+    padding: 20px 16px;
+  }
+  .ig-logo {
+    font-size: 42px;
+  }
+  .app-badges {
+    flex-direction: column;
+    align-items: center;
+  }
+}
